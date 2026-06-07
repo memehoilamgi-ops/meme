@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<style>
+/* TOÀN BỘ CSS */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:
+linear-gradient(
+rgba(0,0,0,0.35),
+rgba(0,0,0,0.35)
+),
+url("car.jpg");
+
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+}
+
+#particles{
+position:fixed;
+inset:0;
+z-index:0;
+}
+
+.card{
+
+position:relative;
+z-index:2;
+
+width:650px;
+max-width:90%;
+
+padding:25px 35px;
+
+border-radius:35px;
+
+background:rgba(255,255,255,0.15);
+
+backdrop-filter:blur(30px);
+-webkit-backdrop-filter:blur(30px);
+
+border:1px solid rgba(255,255,255,0.4);
+
+box-shadow:
+0 0 10px #00f7ff,
+0 0 20px #00f7ff,
+0 0 40px #00f7ff,
+0 30px 80px rgba(0,0,0,.15);
+
+max-height:90vh;
+overflow-y:auto;
+}
+
+h1{
+text-align:center;
+font-size:42px;
+font-family:'Orbitron', cursive;
+letter-spacing:3px;
+color:white;
+text-shadow:
+0 0 10px #00f7ff,
+0 0 20px #00f7ff;
+}
+
+.group{
+margin-bottom:15px;
+}
+
+.group label{
+display:block;
+margin-bottom:10px;
+}
+
+.group input{
+
+width:100%;
+height:40px;
+
+border:none;
+outline:none;
+
+border-radius:50px;
+
+padding-left:20px;
+
+background:rgba(255,255,255,.75);
+}
+
+.row{
+display:flex;
+justify-content:space-between;
+margin-top:10px;
+}
+
+.row a{
+text-decoration:none;
+color:#333;
+}
+
+button{
+
+width:220px;
+height:50px;
+
+display:block;
+margin:20px auto 0;
+
+border:none;
+border-radius:50px;
+
+cursor:pointer;
+
+font-size:20px;
+letter-spacing:4px;
+
+background:white;
+
+transition:.4s;
+}
+
+button:hover{
+
+transform:translateY(-4px);
+
+box-shadow:
+0 0 15px #00f7ff,
+0 0 30px #00f7ff,
+0 0 60px #00f7ff;
+}
+
+.blob{
+
+position:absolute;
+border-radius:50%;
+
+background:linear-gradient(
+135deg,
+rgba(255,255,255,.8),
+rgba(180,190,255,.2)
+);
+
+filter:blur(10px);
+
+animation:float 8s infinite ease-in-out;
+}
+
+.blob1{
+width:260px;
+height:260px;
+top:60px;
+left:80px;
+}
+
+.blob2{
+width:300px;
+height:300px;
+right:100px;
+bottom:100px;
+animation-delay:2s;
+}
+
+.blob3{
+width:220px;
+height:220px;
+top:50%;
+left:50%;
+animation-delay:4s;
+}
+
+@keyframes float{
+
+0%,100%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-30px);
+}
+
+}
+.divider{
+display:flex;
+align-items:center;
+margin:15px 0;
+}
+
+.divider::before,
+.divider::after{
+content:"";
+flex:1;
+height:1px;
+background:rgba(255,255,255,.3);
+}
+
+.divider span{
+padding:0 15px;
+color:white;
+font-size:14px;
+letter-spacing:2px;
+}
+
+.social-login{
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.social-btn{
+
+width:100%;
+height:45px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+gap:12px;
+
+border-radius:50px;
+border:1px solid rgba(255,255,255,.2);
+
+background:rgba(0,0,0,.25);
+color:white;
+
+font-size:15px;
+font-weight:600;
+
+cursor:pointer;
+
+transition:.3s;
+}
+
+.social-btn i{
+font-size:22px;
+}
+
+.social-btn:hover{
+transform:translateY(-3px);
+background:rgba(255,255,255,.15);
+box-shadow:0 0 15px rgba(0,247,255,.5);
+}
+
+.google i{
+color:#4285F4;
+}
+
+.apple i{
+color:white;
+}
+
+.phone i{
+color:#00f7ff;
+}
+.logo{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:2px;
+}
+
+.logo span{
+    font-family:'Orbitron', sans-serif;
+    font-size:60px;
+    font-weight:900;
+    letter-spacing:4px;
+    color:#000;
+
+    text-shadow:
+    0 0 10px #00f7ff,
+    0 0 20px #00f7ff;
+}
+
+
+.wheel-logo{
+height:70px;
+height:70px;
+vertical-align:-8px;
+
+filter:
+drop-shadow(0 0 10px #00f7ff)
+drop-shadow(0 0 20px #00f7ff);
+
+animation:spin 3s linear infinite;
+}
+
+@keyframes spin{
+from{
+transform:rotate(0deg);
+}
+to{
+transform:rotate(360deg);
+}
+}
+/* SPEED MOTION EFFECT */
+
+#loading-screen{
+position:fixed;
+inset:0;
+
+display:none;
+justify-content:center;
+align-items:center;
+
+background:#081420;
+z-index:99999;
+}
+
+.loader{
+width:600px;
+}
+
+.wheel-track{
+position:relative;
+height:90px;
+}
+
+.loading-wheel{
+position:absolute;
+left:0;
+
+width:70px;
+height:70px;
+
+filter:
+drop-shadow(0 0 10px #00f7ff)
+drop-shadow(0 0 20px #00f7ff);
+}
+
+.progress-bar{
+height:12px;
+border-radius:30px;
+overflow:hidden;
+
+background:rgba(255,255,255,.1);
+}
+
+.progress{
+width:0%;
+height:100%;
+
+background:#00f7ff;
+
+box-shadow:
+0 0 10px #00f7ff,
+0 0 20px #00f7ff;
+}
+
+#percent{
+margin-top:15px;
+text-align:center;
+font-size:20px;
+color:white;
+}
+
+</style>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<div id="loading-screen">
+
+    <div class="loader">
+
+        <div class="wheel-track">
+            <img src="lop-Photoroom.png" class="loading-wheel">
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress"></div>
+        </div>
+
+        <p id="percent">0%</p>
+
+    </div>
+
+</div>
+<body>
+
+<!-- TOÀN BỘ HTML -->
+
+<div id="particles"></div>
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+
+<div class="card">
+
+<h1 class="logo">
+    <span>L</span>
+    <img src="lop-Photoroom.png" class="wheel-logo">
+    <span>GIN</span>
+</h1>
+
+<div class="group">
+<label>Email address</label>
+<input type="email">
+</div>
+
+<div class="group">
+<label>Password</label>
+<input type="password">
+</div>
+
+<div class="row">
+<label class="remember">
+<input type="checkbox">
+Remember me
+</label>
+
+<a href="#">Forgot password?</a>
+</div>
+
+<button class="sign-btn" onclick="login()">
+    SIGN IN
+</button>
+<div class="divider">
+    <span>OR</span>
+</div>
+
+<div class="social-login">
+
+    <button class="social-btn google">
+        <i class="fa-brands fa-google"></i>
+        Tiếp tục với Google
+    </button>
+
+    <button class="social-btn apple">
+        <i class="fa-brands fa-apple"></i>
+        Tiếp tục với Apple
+    </button>
+
+    <button class="social-btn phone">
+        <i class="fa-solid fa-phone"></i>
+        Tiếp tục với số điện thoại
+    </button>
+
+</div>
+<script>
+    function login(){
+
+    document.getElementById("loading-screen").style.display="flex";
+
+    const progress = document.querySelector(".progress");
+    const wheel = document.querySelector(".loading-wheel");
+    const percentText = document.getElementById("percent");
+
+    let percent = 0;
+
+    const maxDistance = 530; // chiều dài thanh
+
+    const timer = setInterval(()=>{
+
+        percent++;
+
+        progress.style.width = percent + "%";
+
+        percentText.innerHTML = percent + "%";
+
+        // bánh xe lăn từ trái sang phải
+        const x = (percent / 100) * maxDistance;
+
+        wheel.style.transform =
+        `translateX(${x}px) rotate(${percent*12}deg)`;
+
+        if(percent >= 100){
+
+            clearInterval(timer);
+
+            setTimeout(()=>{
+                window.location.href="trangchu.html";
+            },300);
+        }
+
+    },20);
+
+}
+
+    /*JavaScript:*/
+VanillaTilt.init(
+document.querySelector(".card"),
+{
+max:15,
+speed:400,
+glare:true,
+"max-glare":0.3,
+perspective:1500
+}
+);
+
+tsParticles.load("particles",{
+background:{
+color:"transparent"
+},
+particles:{
+number:{value:80},
+color:{value:"#00f7ff"},
+links:{
+enable:true,
+distance:150,
+color:"#00f7ff",
+opacity:0.2
+},
+move:{
+enable:true,
+speed:1
+},
+size:{
+value:2
+},
+opacity:{
+value:0.5
+}
+}
+});
+</script>
+
+</body>
+</html>
